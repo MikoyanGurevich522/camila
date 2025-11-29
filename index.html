@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Camila, ¿Quieres ser mi novia?</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(135deg, #ff8fa3, #ffc2d1);
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(255, 0, 80, 0.4);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-weight: 300;
+      font-size: 1.4rem;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 0 10px rgba(255, 50, 100, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    #yes:hover {
+      transform: scale(1.1);
+    }
+
+    #no {
+      background-color: #444;
+      color: white;
+      position: absolute;
+    }
+
+    /* corazones flotantes */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.6); opacity: 0; }
+    }
+
+    /* pantalla final */
+    #finalMessage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Camila ❤️</h1>
+  <h2>Desde hace tiempo quiero decirte algo importante...</h2>
+  <h1>¿Quieres ser mi novia?</h1>
+
+  <div>
+    <button id="yes">Sí, quiero ❤️</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <div id="finalMessage">
+    ❤️ Gracias por decir que sí, Camila. Prometo hacerte sonreír cada día. ❤️
+  </div>
+
+  <script>
+    /* Botón NO que huye */
+    const btnNo = document.getElementById('no');
+    const btnYes = document.getElementById('yes');
+    let yesSize = 1; // tamaño inicial multiplicador
+
+    btnNo.addEventListener('mouseover', () => {
+      // Mover el "No"
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      btnNo.style.left = x + "px";
+      btnNo.style.top = y + "px";
+
+      // Hacer crecer el botón "Sí"
+      yesSize += 0.2;  // crece cada vez
+      btnYes.style.transform = `scale(${yesSize})`;
+    });
+
+    /* Corazones flotantes */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+    setInterval(createHeart, 300);
+
+    /* Final sorpresa */
+    const final = document.getElementById("finalMessage");
+
+    btnYes.addEventListener("click", () => {
+      final.style.opacity = "1";
+      final.style.pointerEvents = "all";
+    });
+  </script>
+
+</body>
+</html>
